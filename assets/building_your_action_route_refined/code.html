@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Building Your Route</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&amp;family=Public+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-on-surface": "#f3f0ea",
+                        "outline-variant": "#c2c7ce",
+                        "deep-civic-blue": "#123A5A",
+                        "error-container": "#ffdad6",
+                        "surface": "#fcf9f2",
+                        "on-primary-fixed": "#001d34",
+                        "surface-bright": "#fcf9f2",
+                        "on-secondary-fixed": "#00174b",
+                        "surface-container-highest": "#e5e2db",
+                        "on-error": "#ffffff",
+                        "soft-sky": "#E0F2FE",
+                        "tertiary-fixed": "#71f8e4",
+                        "primary-fixed": "#cfe5ff",
+                        "on-tertiary-fixed": "#00201c",
+                        "gradient-glow": "radial-gradient(circle, rgba(245, 158, 11, 0.15) 0%, rgba(245, 158, 11, 0) 70%)",
+                        "surface-container": "#f0eee7",
+                        "inverse-surface": "#31312c",
+                        "primary": "#00243e",
+                        "warm-amber": "#F59E0B",
+                        "ivory-bg": "#FAF7F0",
+                        "surface-dim": "#dcdad3",
+                        "primary-container": "#123a5a",
+                        "on-primary-fixed-variant": "#25496a",
+                        "surface-container-lowest": "#ffffff",
+                        "safety-red": "#DC2626",
+                        "inverse-primary": "#a7caf1",
+                        "secondary-fixed": "#dbe1ff",
+                        "secondary-container": "#316bf3",
+                        "outline": "#73777e",
+                        "background": "#fcf9f2",
+                        "surface-container-low": "#f6f3ec",
+                        "primary-fixed-dim": "#a7caf1",
+                        "trust-blue": "#2563EB",
+                        "on-secondary-fixed-variant": "#003ea8",
+                        "error": "#ba1a1a",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed-dim": "#b4c5ff",
+                        "on-surface": "#1c1c18",
+                        "surface-variant": "#e5e2db",
+                        "secondary": "#0051d5",
+                        "on-primary": "#ffffff",
+                        "tertiary": "#002722",
+                        "on-secondary": "#ffffff",
+                        "gradient-bg": "linear-gradient(180deg, #FAF7F0 0%, #E0F2FE 100%)",
+                        "gradient-route": "linear-gradient(135deg, #2563EB 0%, #14B8A6 100%)",
+                        "teal-guidance": "#14B8A6",
+                        "on-surface-variant": "#42474e",
+                        "on-tertiary-fixed-variant": "#005048",
+                        "surface-tint": "#3e6183",
+                        "success-green": "#16A34A",
+                        "on-background": "#1c1c18",
+                        "surface-container-high": "#ebe8e1",
+                        "on-secondary-container": "#fefcff",
+                        "on-primary-container": "#81a4c9",
+                        "on-tertiary-container": "#03b4a2",
+                        "tertiary-fixed-dim": "#4fdbc8",
+                        "tertiary-container": "#003f38",
+                        "on-error-container": "#93000a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "container-max": "1200px",
+                        "xl": "48px",
+                        "sm": "8px",
+                        "lg": "24px",
+                        "gutter": "24px",
+                        "xs": "4px",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "hero-headline": ["Manrope", "sans-serif"],
+                        "section-title": ["Manrope", "sans-serif"],
+                        "badge-text": ["Public Sans", "sans-serif"],
+                        "body-main": ["Public Sans", "sans-serif"],
+                        "label-bold": ["Public Sans", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "hero-headline": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "section-title": ["24px", { "lineHeight": "1.3", "fontWeight": "700" }],
+                        "badge-text": ["12px", { "lineHeight": "1", "letterSpacing": "0.04em", "fontWeight": "700" }],
+                        "body-main": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "label-bold": ["14px", { "lineHeight": "1.2", "letterSpacing": "0.01em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+        @keyframes drawLine {
+            from { height: 0; }
+            to { height: 50%; }
+        }
+        .animate-draw {
+            animation: drawLine 2s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-main text-body-main min-h-screen relative overflow-hidden flex flex-col items-center justify-center">
+<div class="absolute inset-0 bg-gradient-bg z-0 pointer-events-none"></div>
+<div class="absolute top-1/4 left-1/4 w-[40vw] h-[40vw] bg-tertiary-fixed/20 rounded-full blur-[100px] z-0 pointer-events-none"></div>
+<div class="absolute bottom-1/4 right-1/4 w-[50vw] h-[50vw] bg-primary-fixed/20 rounded-full blur-[120px] z-0 pointer-events-none"></div>
+<!-- 4 Agency Chips -->
+<div class="absolute top-16 left-8 z-20 bg-surface/80 backdrop-blur-md border border-white/40 shadow-[0px_10px_20px_rgba(18,58,90,0.05)] rounded-full px-md py-sm flex items-center gap-sm transform -rotate-3 opacity-70">
+<span class="material-symbols-outlined text-trust-blue text-label-bold">local_police</span>
+<span class="font-label-bold text-badge-text text-primary">Police Dept</span>
+</div>
+<div class="absolute bottom-24 right-8 z-20 bg-surface/80 backdrop-blur-md border border-white/40 shadow-[0px_10px_20px_rgba(18,58,90,0.05)] rounded-full px-md py-sm flex items-center gap-sm transform rotate-6 opacity-70">
+<span class="material-symbols-outlined text-teal-guidance text-label-bold">gavel</span>
+<span class="font-label-bold text-badge-text text-primary">DOLE Office</span>
+</div>
+<div class="absolute top-1/3 right-4 z-20 bg-surface/80 backdrop-blur-md border border-white/40 shadow-[0px_10px_20px_rgba(18,58,90,0.05)] rounded-full px-md py-sm flex items-center gap-sm opacity-60 scale-90 rotate-2">
+<span class="material-symbols-outlined text-outline text-label-bold">domain</span>
+<span class="font-label-bold text-badge-text text-on-surface-variant">Barangay</span>
+</div>
+<div class="absolute bottom-1/3 left-4 z-20 bg-surface/80 backdrop-blur-md border border-white/40 shadow-[0px_10px_20px_rgba(18,58,90,0.05)] rounded-full px-md py-sm flex items-center gap-sm opacity-60 scale-90 -rotate-2">
+<span class="material-symbols-outlined text-warm-amber text-label-bold">balance</span>
+<span class="font-label-bold text-badge-text text-on-surface-variant">PAO</span>
+</div>
+<div class="relative z-10 w-full max-w-md mx-auto px-gutter py-xl flex flex-col items-center">
+<div class="text-center mb-xl">
+<h1 class="font-hero-headline text-[32px] leading-tight text-deep-civic-blue">Building your action route...</h1>
+</div>
+<div class="relative w-full flex flex-col items-start pl-xl">
+<!-- Single glowing route line -->
+<div class="absolute left-[39px] top-4 bottom-8 w-[2px] rounded-full bg-outline-variant/20"></div>
+<div class="absolute left-[39px] top-4 w-[2px] rounded-full bg-gradient-route shadow-[0_0_15px_rgba(37,99,235,0.6)] animate-draw z-0"></div>
+<div class="relative flex items-center w-full mb-lg">
+<div class="w-xl h-xl rounded-full bg-trust-blue flex items-center justify-center shrink-0 z-10 shadow-sm relative -ml-md">
+<span class="material-symbols-outlined text-white text-body-main">check</span>
+</div>
+<div class="ml-lg">
+<p class="font-label-bold text-label-bold text-primary opacity-70">Understanding story</p>
+</div>
+</div>
+<div class="relative flex items-center w-full mb-lg">
+<div class="w-xl h-xl rounded-full bg-trust-blue flex items-center justify-center shrink-0 z-10 shadow-sm relative -ml-md">
+<span class="material-symbols-outlined text-white text-body-main">check</span>
+</div>
+<div class="ml-lg">
+<p class="font-label-bold text-label-bold text-primary opacity-70">Checking safety</p>
+</div>
+</div>
+<div class="relative flex flex-col items-start w-full mb-lg">
+<div class="flex items-center w-full">
+<div class="w-[32px] h-[32px] rounded-full bg-surface border-[4px] border-teal-guidance flex items-center justify-center shrink-0 z-10 shadow-[0_0_24px_rgba(20,184,166,0.6)] relative -ml-md bg-white">
+<div class="w-sm h-sm bg-teal-guidance rounded-full"></div>
+</div>
+<div class="ml-lg">
+<p class="font-section-title text-section-title text-primary">Matching situation</p>
+</div>
+</div>
+</div>
+<div class="relative flex items-center w-full mb-lg">
+<div class="w-lg h-lg rounded-full bg-surface border-2 border-outline-variant flex items-center justify-center shrink-0 z-10 relative -ml-sm"></div>
+<div class="ml-lg">
+<p class="font-label-bold text-label-bold text-outline-variant">Finding best next stop</p>
+</div>
+</div>
+<div class="relative flex items-center w-full mb-lg">
+<div class="w-lg h-lg rounded-full bg-surface border-2 border-outline-variant flex items-center justify-center shrink-0 z-10 relative -ml-sm"></div>
+<div class="ml-lg">
+<p class="font-label-bold text-label-bold text-outline-variant">Building pack</p>
+</div>
+</div>
+<div class="relative flex items-center w-full">
+<div class="w-lg h-lg rounded-full bg-surface border-2 border-outline-variant flex items-center justify-center shrink-0 z-10 relative -ml-sm"></div>
+<div class="ml-lg">
+<p class="font-label-bold text-label-bold text-outline-variant">Preparing packet</p>
+</div>
+</div>
+</div>
+</div>
+</body></html>
